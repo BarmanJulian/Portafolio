@@ -112,3 +112,5 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .brand-text{display:none}
 }
 @media (max-width:560px){.shots-2{grid-template-columns:1fr;grid-auto-rows:260px}.stack-grid{grid-template-columns:1fr}}
+
+.private-note{font-size:.85rem;color:var(--muted);background:#1a2a47;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;line-height:1.5}

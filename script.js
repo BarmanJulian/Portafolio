@@ -1,7 +1,6 @@
 // Completá estos datos. Los links que queden vacíos se ocultan solos.
 const CONFIG = {
   github: "https://github.com/BarmanJulian",
-  coopRepo: "https://github.com/BarmanJulian/cooperativa-luque", // hacelo público antes de rendir
   coopDemo: "",   // URL del sitio publicado (ej: https://...pages.dev)
   chequesRepo: "https://github.com/BarmanJulian/Automatizacion-de-cheques-INGENIERIA",
   linkedin: "",   // https://www.linkedin.com/in/tu-usuario

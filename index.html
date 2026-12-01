@@ -6,7 +6,7 @@
   <title>Julian Barman · Desarrollador de Software | JN Desarrollo de Software</title>
   <meta name="description" content="Portafolio de Julian Barman, desarrollador de software y técnico en telecomunicaciones. Proyectos web con React y automatización con IA." />
   <meta property="og:title" content="Julian Barman · Desarrollador de Software" />
-  <meta property="og:description" content="Sitios web con React + TypeScript y automatizaciones con n8n e IA." />
+  <meta property="og:description" content="Sitios web con React + TypeScript y automatizaciones con IA (Claude)." />
   <meta property="og:image" content="assets/coop-home.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -133,31 +133,33 @@
 
         <div class="shots shots-2">
           <figure class="shot"><img src="assets/cheques-dashboard.jpg" alt="Dashboard con cheques pendientes, depositados y rechazados" /><figcaption>Dashboard (datos de ejemplo)</figcaption></figure>
-          <figure class="shot"><img src="assets/cheques-gestion.jpg" alt="Pestaña de gestión de cheques" /><figcaption>Gestión y cambio de estado (datos de ejemplo)</figcaption></figure>
+          <figure class="shot"><img src="assets/cheques-carga.jpg" alt="Carga de un cheque: foto, lectura con Claude y resultado" /><figcaption>Carga de la foto y resultado de la lectura</figcaption></figure>
         </div>
 
         <div class="project-body">
           <div>
             <h4>Qué proceso automatiza</h4>
-            <p>La recepción y carga de cheques en tesorería: leer número, banco, cliente, CUIT, monto y fechas, detectar inconsistencias (vencido, monto ilegible, datos faltantes) y avisar antes de los vencimientos.</p>
+            <p>La recepción y carga de cheques en tesorería: leer número, banco, cliente, CUIT, monto y fechas, detectar inconsistencias (vencido, CUIT inválido, datos faltantes) y mostrar los próximos vencimientos.</p>
             <h4>Cómo funciona</h4>
             <div class="flow">
-              <span>Foto</span><i>→</i><span>Webhook n8n</span><i>→</i><span>Cloudinary</span><i>→</i><span>Gemini Vision</span><i>→</i><span>Validación</span><i>→</i><span>Neon (PostgreSQL)</span><i>→</i><span>Dashboard</span>
+              <span>Foto</span><i>→</i><span>Servidor Node</span><i>→</i><span>Claude (visión)</span><i>→</i><span>Validación</span><i>→</i><span>SQLite</span><i>→</i><span>Dashboard</span>
             </div>
             <ul class="check">
-              <li>OCR con IA y porcentaje de confianza por extracción, para saber cuándo revisar a mano.</li>
-              <li>Historial de estados (Pendiente → Depositado → Acreditado / Rechazado) con triggers de PostgreSQL.</li>
-              <li>Vistas SQL para vencimientos próximos, distribución por banco e inconsistencias.</li>
-              <li>Todo orquestado en n8n, sin backend propio.</li>
+              <li>Lectura con Claude mediante <i>tool use</i> forzado: la respuesta siempre es un JSON con el esquema esperado, con porcentaje de confianza.</li>
+              <li>Validaciones propias, sin confiar ciegamente en la IA: dígito verificador del CUIT, fechas, plazo, cheque vencido y duplicados.</li>
+              <li>Historial de estados (Pendiente → Depositado → Acreditado / Rechazado) con triggers de SQLite.</li>
+              <li>13 tests automáticos del flujo completo y cero dependencias de npm.</li>
             </ul>
           </div>
           <aside>
             <h4>Tecnologías</h4>
             <div class="chips">
-              <span>n8n</span><span>Google Gemini Vision</span><span>PostgreSQL (Neon)</span><span>SQL: triggers y vistas</span><span>Cloudinary</span><span>JavaScript</span>
+              <span>Node.js 22</span><span>Claude API (visión)</span><span>SQLite</span><span>SQL: triggers y vistas</span><span>JavaScript</span><span>Tests (node:test)</span>
             </div>
             <div class="links">
-              <a data-link="chequesRepo" href="#" class="btn" target="_blank" rel="noopener">Repositorio ↗</a>
+              <a data-link="chequesDemo" href="#" class="btn" target="_blank" rel="noopener">Demo en vivo ↗</a>
+              <a data-link="chequesRepo" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Repositorio ↗</a>
+              <a data-link="chequesRepoV1" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Versión 1 (n8n) ↗</a>
             </div>
           </aside>
         </div>
@@ -180,7 +182,7 @@
       <div class="stack-grid">
         <div><h5>Frontend</h5><p>React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router</p></div>
         <div><h5>Datos y backend</h5><p>Supabase, PostgreSQL, SQL, APIs REST, TanStack Query</p></div>
-        <div><h5>Automatización e IA</h5><p>n8n, Gemini, integración de LLMs en sistemas</p></div>
+        <div><h5>Automatización e IA</h5><p>Claude API (visión), n8n, integración de LLMs en sistemas</p></div>
         <div><h5>Infraestructura</h5><p>Cloudflare Pages, Vercel, Git y GitHub</p></div>
         <div><h5>Redes y seguridad</h5><p>Infraestructura de redes, fibra óptica, equipos Huawei (OLT, ONU/ONT), ciberseguridad</p></div>
       </div>

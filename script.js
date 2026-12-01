@@ -2,7 +2,9 @@
 const CONFIG = {
   github: "https://github.com/BarmanJulian",
   coopDemo: "",   // URL del sitio publicado (ej: https://...pages.dev)
-  chequesRepo: "https://github.com/BarmanJulian/Automatizacion-de-cheques-INGENIERIA",
+  chequesRepo: "https://github.com/BarmanJulian/ChequesAutomaticosIA",
+  chequesDemo: "https://barmanjulian.github.io/ChequesAutomaticosIA/",
+  chequesRepoV1: "https://github.com/BarmanJulian/Automatizacion-de-cheques-INGENIERIA",
   linkedin: "https://www.linkedin.com/in/julian-barman-8714b9292",
   email: "barmanjuliannahuel@gmail.com"
 };
